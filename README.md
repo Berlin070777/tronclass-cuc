@@ -7,6 +7,17 @@
 - 在「课件」页仍可手动扫描课程、下载开放下载的课件、查看课程公告。
 - 只读的 MCP 接口可以给 Pi、Hermes 等 AI agent 直接查询待办和作业说明。
 
+## 装到另一台电脑
+
+```bash
+git clone https://github.com/Berlin070777/tronclass-cuc.git
+cd tronclass-cuc
+python -m tronclass_picker bootstrap      # 建 .venv、装依赖、生成配置和 MCP
+```
+
+想省事就直接下载 ZIP 解压，然后双击 `run.bat`（Windows）/ `启动畅课助手.command`（macOS）：
+两个启动脚本第一次跑都会自动完成上面这一步。
+
 ## 30 秒上手（换到任何一台电脑都适用）
 
 需要 Python 3.10 或更新版本，以及 Google Chrome 或 Microsoft Edge。首次启动要联网（装 Playwright 用）。
