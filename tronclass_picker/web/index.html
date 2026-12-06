@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>中传畅课助手</title>
+<link rel="stylesheet" href="/static/style.css?v=11">
+</head>
+<body>
+
+<header>
+  <span class="brand">中传畅课助手</span>
+  <div class="status pill" id="status" role="button" tabindex="0" aria-label="运行状态，点击查看日志"><i class="dot"></i><span id="statusText"></span><span class="pill-prog" id="pillProg" hidden><i id="pillBar"></i></span><button id="retryBtn" class="retry" hidden>重试</button></div>
+  <button id="themeToggle" class="ghost" aria-label="切换明暗主题">
+    <svg class="theme-icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+    <svg class="theme-icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+  </button>
+  <button id="reload" class="ghost" aria-label="重新扫描">重新扫描</button>
+  <button id="login" class="ghost">登录中传</button>
+  <div class="progress" id="progress"><i></i></div>
+</header>
+
+<div class="shell">
+  <aside class="side" aria-label="课程与筛选">
+    <div class="side-seg" id="scope" role="radiogroup" aria-label="学期范围">
+      <button data-scope="current" class="active" role="radio" aria-checked="true">本学期</button>
+      <button data-scope="all" role="radio" aria-checked="false">全部课程</button>
+    </div>
+    <div class="side-courses" aria-label="课程列表">
+      <div class="side-h">课程</div>
+      <div id="courses"></div>
+    </div>
+    <div class="side-types" aria-label="类型筛选">
+      <div class="side-h">类型</div>
+      <div class="type-row" id="types"></div>
+    </div>
+    <div class="side-user" id="account" aria-label="用户信息">未连接</div>
+  </aside>
+
+  <main class="middle" aria-label="主区">
+    <div class="toolbar mode-todos">
+      <nav class="view-tabs" id="viewTabs" aria-label="视图切换">
+        <button data-view="todos" class="active">作业待办<i class="count-badge" id="todoBadge" hidden></i></button>
+        <button data-view="files">课件</button>
+      </nav>
+      <span class="toolbar-course files-only" id="courseName">全部课程</span>
+      <div class="search files-only" aria-label="搜索">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>
+        <input id="q" type="search" placeholder="想找什么呀？按 / 聚焦" autocomplete="off" aria-label="搜索课程或文件名">
+      </div>
+      <label class="restricted files-only"><input type="checkbox" id="restricted"> 显示受限</label>
+      <button id="selAll" class="tbtn files-only">全选</button>
+      <button id="selNone" class="tbtn files-only">清空</button>
+      <div id="sortName" class="sortable files-only" role="button" aria-label="按文件名排序" tabindex="0">文件名<span class="arrow"></span></div>
+      <div id="sortSize" class="sortable files-only" role="button" aria-label="按大小排序" tabindex="0">大小<span class="arrow"></span></div>
+      <button id="download" class="primary files-only" aria-label="下载选中" disabled>下载选中</button>
+    </div>
+
+    <div id="fileView" class="view" aria-label="文件列表">
+      <div class="listwrap" id="listwrap" role="region">
+        <div class="list-head" role="row">
+          <div role="columnheader" aria-label="选择"></div>
+          <div role="columnheader" aria-label="文件名">文件名</div>
+          <div role="columnheader" class="c-course" aria-label="课程">课程</div>
+          <div role="columnheader" class="c-size" aria-label="大小">大小</div>
+        </div>
+        <div id="rows" role="rowgroup"></div>
+        <div id="empty" class="empty-note" hidden>
+          <svg class="flower" viewBox="0 0 48 48" aria-hidden="true"><g fill="var(--flower-petal)"><circle cx="24" cy="13" r="9"/><circle cx="33.5" cy="18.5" r="9"/><circle cx="33.5" cy="29.5" r="9"/><circle cx="24" cy="35" r="9"/><circle cx="14.5" cy="29.5" r="9"/><circle cx="14.5" cy="18.5" r="9"/></g><circle cx="24" cy="24" r="6.5" fill="var(--flower-core)"/></svg>
+          <div class="big" id="emptyTitle">这个范围里还没有可下载的文件</div>
+          <div class="small" id="emptySub">换个课程，或清空搜索试试</div>
+          <button id="emptyReload" class="tbtn">重新扫描</button>
+        </div>
+        <div id="skeleton" hidden>
+          <div class="skel"><i></i><i style="flex:1"></i><i style="width:30%"></i></div>
+          <div class="skel"><i></i><i style="flex:1"></i><i style="width:25%"></i></div>
+          <div class="skel"><i></i><i style="flex:1"></i><i style="width:20%"></i></div>
+        </div>
+      </div>
+      <div class="bottombar">
+        <span class="cur" id="cur"></span>
+        <span class="count" id="count"></span>
+        <div class="right">
+          <button id="notices" class="ghost" aria-label="汇总通知">汇总通知</button>
+          <button id="openLog" class="ghost" aria-label="运行日志">运行日志</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="todoView" class="view show" aria-label="作业待办">
+      <div class="todo-head">
+        <span id="todoSummary" class="todo-summary" role="status">正在读取待办…</span>
+        <div class="search todo-search">
+          <input id="todoSearch" type="search" placeholder="搜索作业或课程" aria-label="搜索作业或课程">
+        </div>
+        <button id="todoRefresh" class="tbtn">刷新待办</button>
+      </div>
+      <div class="todolist" id="todoList" role="list"></div>
+    </div>
+  </main>
+
+  <aside class="right" id="rightbar" aria-label="日志、通知与对账">
+    <div class="drawer" id="drawer">
+      <div class="drawer-bar">
+        <button id="tabLog" class="tab active">运行日志</button>
+        <button id="tabNotice" class="tab">通知</button>
+        <button id="tabAudit" class="tab">对账</button>
+        <span class="badge" id="nBadge" hidden>0</span>
+        <button id="closeDrawer" class="close" aria-label="关闭侧栏">×</button>
+      </div>
+      <div class="drawer-body">
+        <div class="panel show" id="panelLog"><div class="log" id="log"></div></div>
+        <div class="panel" id="panelNotice"><div id="noticeList"></div></div>
+        <div class="panel" id="panelAudit">
+          <div class="audit-head">
+            <button id="runAudit" class="tbtn accent">开始对账</button>
+            <span class="audit-hint">比对磁盘文件和下载记账</span>
+          </div>
+          <div id="auditResult"></div>
+        </div>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<div class="toast" id="toast" aria-live="polite"></div>
+<script src="/static/app.js?v=12"></script>
+</body>
+</html>

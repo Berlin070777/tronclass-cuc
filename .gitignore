@@ -1,0 +1,31 @@
+__pycache__/
+.DS_Store
+*.textClipping
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# 归档产物、登录凭据、本地 AI 记忆，都不进版本库
+output/
+config.json
+.login-*
+.workbuddy/
+.kilo/
+
+# 登录用的 Playwright（系统目录写不进去，装在项目里）
+.vendor/
+
+# 详细说明，只留本地，不提交
+README.local.md
+
+# agent 说明，只留本地，不提交
+AGENTS.md
+
+# 由 bootstrap 按本机路径生成的接入配置，不进版本库
+.pi/mcp.json
+hermes-mcp.yaml
+.tmp-bg/
+
+# 二次元背景图，授权仅限本地使用，不进公开仓库
+tronclass_picker/static/bg-*.jpg

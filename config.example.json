@@ -1,0 +1,31 @@
+{
+  "base_url": "https://courses.cuc.edu.cn",
+  "auth": {
+    "cookie": "",
+    "cookie_file": "",
+    "extra_headers": {}
+  },
+  "paths": {
+    "output": "./output",
+    "documents": "documents"
+  },
+  "documents": {
+    "concurrency": 3,
+    "max_size_mb": 800
+  },
+  "network": {
+    "timeout": 30,
+    "retries": 3,
+    "retry_backoff": 2.0,
+    "request_interval": 0.5
+  },
+  "server": {
+    "host": "127.0.0.1",
+    "port": 8765
+  },
+  "reminders": {
+    "enabled": true,
+    "hours": [24, 2],
+    "poll_minutes": 5
+  }
+}
